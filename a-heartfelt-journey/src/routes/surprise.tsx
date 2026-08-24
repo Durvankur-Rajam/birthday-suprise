@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Gift } from "lucide-react";
 import { Stage } from "@/components/experience/Stage";
+import { Locked } from "@/components/experience/Locked";
 import { HiddenHeart } from "@/components/experience/HiddenHeart";
 import { useExperience } from "@/components/experience/ExperienceProvider";
 import { celebrate } from "@/lib/celebrate";
@@ -17,12 +18,20 @@ export const Route = createFileRoute("/surprise")({
       { property: "og:description", content: "Open the box. There's something inside." },
     ],
   }),
-  component: Surprise,
+  component: SurpriseRoom,
 });
 
+function SurpriseRoom() {
+  return (
+    <Locked>
+      <Surprise />
+    </Locked>
+  );
+}
+
 const notes = [
-  "Mi he khup divsa pausn plan karat hoto. Hope you like it",
-  "Mi actully dusra song taknar hoto but toh tuza fav song ahe so toh takla.",
+  "I've been planning this for longer than I'll admit.",
+  "Nothing here is a template. Every word is yours.",
   "Keep clicking. It gets better.",
 ];
 
@@ -61,7 +70,7 @@ function Surprise() {
                 Okay… now for the actual surprise.
               </p>
               <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-                It's in the box. You have to open it yourself.
+                It's in the box. You have to open it yourself — that's the rule.
               </p>
 
               <motion.button

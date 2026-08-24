@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Stage } from "@/components/experience/Stage";
+import { Locked } from "@/components/experience/Locked";
 import { MemoryGallery } from "@/components/experience/MemoryGallery";
 import { HiddenHeart } from "@/components/experience/HiddenHeart";
 
@@ -14,8 +15,16 @@ export const Route = createFileRoute("/memories")({
       { property: "og:description", content: "A scrapbook of moments, one tap at a time." },
     ],
   }),
-  component: Memories,
+  component: MemoriesRoom,
 });
+
+function MemoriesRoom() {
+  return (
+    <Locked>
+      <Memories />
+    </Locked>
+  );
+}
 
 function Memories() {
   const navigate = useNavigate();

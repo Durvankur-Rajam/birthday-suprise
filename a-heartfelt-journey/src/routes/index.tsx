@@ -6,6 +6,7 @@ import { Stage } from "@/components/experience/Stage";
 import { Typewriter } from "@/components/experience/Typewriter";
 import { HiddenHeart } from "@/components/experience/HiddenHeart";
 import { Countdown } from "@/components/experience/Countdown";
+import { useUnlocked } from "@/components/experience/Locked";
 import { config, openingLines } from "@/config/experience";
 import { celebrate } from "@/lib/celebrate";
 
@@ -32,6 +33,7 @@ function Opening() {
   const [line, setLine] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const last = line >= openingLines.length - 1;
+  const { ready, unlocked } = useUnlocked();
 
   useEffect(() => {
     if (last) return;
@@ -46,17 +48,19 @@ function Opening() {
   };
 
   return (
-    <Stage hearts density={22}>
+    <Stage hearts density={22} chrome={ready && unlocked}>
       <motion.section
         animate={leaving ? { opacity: 0, scale: 1.08, filter: "blur(18px)" } : {}}
         transition={{ duration: 0.75, ease: [0.65, 0, 0.35, 1] }}
         className="relative mx-auto flex min-h-[100svh] max-w-3xl flex-col items-center justify-center px-6 text-center"
       >
-        <HiddenHeart
-          id="opening"
-          message="You found the first one. There are five hidden across this whole thing. Good luck."
-          className="left-[12%] top-[22%] sm:left-[16%]"
-        />
+        {ready && unlocked && (
+          <HiddenHeart
+            id="opening"
+            message="You found the first one. There are five hidden across this whole thing. Good luck."
+            className="left-[12%] top-[22%] sm:left-[16%]"
+          />
+        )}
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -90,10 +94,17 @@ function Opening() {
               transition={{ delay: 1.5, duration: 0.8 }}
               className="mt-6 flex flex-col items-center gap-8"
             >
-              <button onClick={start} className="btn-love group">
-                Start the surprise
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
+              {ready && unlocked ? (
+                <button onClick={start} className="btn-love group">
+                  Start the surprise
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
+              ) : (
+                <p className="max-w-sm text-sm text-muted-foreground">
+                  The rest of this unlocks by itself on {config.dateLabel}. Save this page  it'll
+                  open the moment your day starts.
+                </p>
+              )}
               <Countdown />
             </motion.div>
           )}

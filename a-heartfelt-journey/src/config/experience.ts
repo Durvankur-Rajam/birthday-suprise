@@ -23,8 +23,25 @@ export const config = {
   /** [BIRTHDAY DATE] — YYYY-MM-DDTHH:mm:ss (local time) */
   birthday: "2026-09-01T00:00:00",
 
+  /**
+   * [LOCK] — when true, the whole surprise stays sealed until `birthday`.
+   * Before then she only sees a countdown. Set to false to open it early.
+   * You can preview it any time by adding `?peek=1` to the URL (`?peek=0` re-locks).
+   */
+  lockUntilBirthday: true,
+
   /** Shown on the final card + footer */
   dateLabel: "01 September 2026",
+
+  /**
+   * [PASSWORD] — she must type this before she sees anything at all.
+   * Set to "" to remove the password screen entirely.
+   */
+  password: "13122002",
+  passwordPrompt: {
+    title: "One little password.",
+    hint: "It's a date that means something to us. Numbers only, no spaces.",
+  },
 
   /**
    * [SONG] — drop your mp3 at `public/music/our-song.mp3`

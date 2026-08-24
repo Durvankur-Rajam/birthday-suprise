@@ -54,12 +54,8 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const t = localStorage.getItem(THEME_KEY) as Theme | null;
     if (t === "light" || t === "dark") setTheme(t);
-    try {
-      const s = JSON.parse(localStorage.getItem(SECRETS_KEY) ?? "[]");
-      if (Array.isArray(s)) setSecrets(s);
-    } catch {
-      /* ignore */
-    }
+    // Secrets always start at 0, they only persist WITHIN the session
+    setSecrets([]);
   }, []);
 
   useEffect(() => {
@@ -76,7 +72,6 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       if (prev.includes(id)) return prev;
       isNew = true;
       const next = [...prev, id];
-      localStorage.setItem(SECRETS_KEY, JSON.stringify(next));
       return next;
     });
     return isNew;

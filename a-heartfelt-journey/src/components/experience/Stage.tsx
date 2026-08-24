@@ -12,9 +12,11 @@ type Props = {
   hearts?: boolean;
   density?: number;
   className?: string;
+  /** show the top bar (secrets counter, music, theme). Off while locked. */
+  chrome?: boolean;
 };
 
-export function Stage({ children, hearts, density, className }: Props) {
+export function Stage({ children, hearts, density, className, chrome = true }: Props) {
   const { secrets } = useExperience();
 
   return (
@@ -26,18 +28,20 @@ export function Stage({ children, hearts, density, className }: Props) {
     >
       <AmbientBackground hearts={hearts} density={density} />
 
-      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <div className="glass flex items-center gap-2 rounded-full px-3 py-2 text-[11px] text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-[var(--particle)]" />
-          <span className="tabular-nums">
-            {secrets.length}/{secretIds.length} found
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <MusicPlayer />
-          <ThemeToggle />
-        </div>
-      </header>
+      {chrome && (
+        <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <div className="glass flex items-center gap-2 rounded-full px-3 py-2 text-[11px] text-muted-foreground">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--particle)]" />
+            <span className="tabular-nums">
+              {secrets.length}/{secretIds.length} found
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MusicPlayer />
+            <ThemeToggle />
+          </div>
+        </header>
+      )}
 
       {children}
     </motion.main>

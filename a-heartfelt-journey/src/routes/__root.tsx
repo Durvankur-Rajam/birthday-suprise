@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ExperienceProvider } from "../components/experience/ExperienceProvider";
+import { PasswordGate } from "../components/experience/PasswordGate";
 
 function NotFoundComponent() {
   return (
@@ -20,7 +21,7 @@ function NotFoundComponent() {
         <h1 className="font-display text-6xl text-foreground">Hmm.</h1>
         <h2 className="mt-4 font-display text-xl text-foreground">This page isn't part of the story</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Let's go back to the beginning it's better there anyway.
+          Let's go back to the beginning — it's better there anyway.
         </p>
         <div className="mt-6">
           <Link to="/" className="btn-soft">
@@ -113,8 +114,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ExperienceProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <PasswordGate>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </PasswordGate>
       </ExperienceProvider>
     </QueryClientProvider>
   );

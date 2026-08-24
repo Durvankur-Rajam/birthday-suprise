@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Stage } from "@/components/experience/Stage";
+import { Locked } from "@/components/experience/Locked";
 import { Confessions } from "@/components/experience/Confessions";
 import { LoveMeter } from "@/components/experience/LoveMeter";
 import { HiddenHeart } from "@/components/experience/HiddenHeart";
@@ -15,8 +16,16 @@ export const Route = createFileRoute("/whispers")({
       { property: "og:description", content: "Five small confessions and one broken love meter." },
     ],
   }),
-  component: Whispers,
+  component: WhispersRoom,
 });
+
+function WhispersRoom() {
+  return (
+    <Locked>
+      <Whispers />
+    </Locked>
+  );
+}
 
 function Whispers() {
   const navigate = useNavigate();

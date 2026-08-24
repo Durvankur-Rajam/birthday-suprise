@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Stage } from "@/components/experience/Stage";
+import { Locked } from "@/components/experience/Locked";
 import { StoryFooter } from "@/components/experience/StoryFooter";
 import { config, finale, secretIds } from "@/config/experience";
 import { useExperience } from "@/components/experience/ExperienceProvider";
@@ -16,8 +17,16 @@ export const Route = createFileRoute("/finale")({
       { property: "og:description", content: "The end of the story — and the actual message." },
     ],
   }),
-  component: Finale,
+  component: FinaleRoom,
 });
+
+function FinaleRoom() {
+  return (
+    <Locked>
+      <Finale />
+    </Locked>
+  );
+}
 
 function Finale() {
   const [step, setStep] = useState(0);
@@ -106,7 +115,7 @@ function Finale() {
           </motion.div>
         )}
 
-        <StoryFooter note="Made by hand, for exactly one person YOU" />
+        <StoryFooter note="Made by hand, at an unreasonable hour, for exactly one person." />
       </section>
     </Stage>
   );
