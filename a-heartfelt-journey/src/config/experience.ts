@@ -37,7 +37,8 @@ export const config = {
    * [PASSWORD] — she must type this before she sees anything at all.
    * Set to "" to remove the password screen entirely.
    */
-  password: "13122002",
+  password: "03072026",
+  
   passwordPrompt: {
     title: "One little password.",
     hint: "It's a date that means something to us. Numbers only, no spaces.",
